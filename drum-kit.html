@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Drum Kit</title>
+    <link rel="stylesheet" href="drum-kit.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <button class="taskbar-btn active" data-filter="all">🎵 All Drums</button>
+            <button class="taskbar-btn" data-filter="kick">🥾 Kicks</button>
+            <button class="taskbar-btn" data-filter="snare">📢 Snares</button>
+            <button class="taskbar-btn" data-filter="hihat">🎚 Hi-Hats</button>
+            <button class="taskbar-btn" data-filter="tom">🥁 Toms</button>
+            <button class="taskbar-btn" data-filter="clap-snap">👏 Claps & Snaps</button>
+            <button class="taskbar-btn" data-filter="cymbal">💫 Cymbals</button>
+        </div>
+
+        <header>
+            <h1>🥁 Electronic Drum Kit 🥁</h1>
+            <p class="subtitle">Create, Record & Playback Your Beats</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="control-group">
+                    <label for="bpm">BPM:</label>
+                    <input type="range" id="bpm" min="40" max="200" value="120">
+                    <span id="bpmValue">120</span>
+                </div>
+                <div class="control-group">
+                    <label for="volume">Volume:</label>
+                    <input type="range" id="volume" min="0" max="100" value="70">
+                    <span id="volumeValue">70%</span>
+                </div>
+                <div class="button-group">
+                    <button class="control-btn record-btn" id="recordBtn">🔴 Record</button>
+                    <button class="control-btn play-btn" id="playBtn">▶ Play</button>
+                    <button class="control-btn clear-btn" id="clearBtn">🗑 Clear</button>
+                </div>
+            </div>
+
+            <!-- Recording Status -->
+            <div class="recording-status" id="recordingStatus">
+                <p class="status-text">Ready to record</p>
+                <div class="recording-indicator"></div>
+            </div>
+
+            <!-- Drum Pads -->
+            <div class="drums-section">
+                <h2>Drum Pads</h2>
+                <div class="drum-kit">
+                    <!-- Row 1: Kicks and Claps -->
+                    <div class="drum-pad" data-drum="kick-hard" data-key="Q">
+                        <div class="pad-label">Kick Hard</div>
+                        <div class="pad-key">Q</div>
+                    </div>
+                    <div class="drum-pad" data-drum="kick-soft" data-key="W">
+                        <div class="pad-label">Kick Soft</div>
+                        <div class="pad-key">W</div>
+                    </div>
+                    <div class="drum-pad" data-drum="clap" data-key="E">
+                        <div class="pad-label">Clap</div>
+                        <div class="pad-key">E</div>
+                    </div>
+                    <div class="drum-pad" data-drum="snap" data-key="R">
+                        <div class="pad-label">Snap</div>
+                        <div class="pad-key">R</div>
+                    </div>
+
+                    <!-- Row 2: Hi-Hats and Snares -->
+                    <div class="drum-pad" data-drum="hihat-closed" data-key="A">
+                        <div class="pad-label">Hi-Hat Closed</div>
+                        <div class="pad-key">A</div>
+                    </div>
+                    <div class="drum-pad" data-drum="hihat-open" data-key="S">
+                        <div class="pad-label">Hi-Hat Open</div>
+                        <div class="pad-key">S</div>
+                    </div>
+                    <div class="drum-pad" data-drum="snare" data-key="D">
+                        <div class="pad-label">Snare</div>
+                        <div class="pad-key">D</div>
+                    </div>
+                    <div class="drum-pad" data-drum="snare-rim" data-key="F">
+                        <div class="pad-label">Snare Rim</div>
+                        <div class="pad-key">F</div>
+                    </div>
+
+                    <!-- Row 3: Tom and Cymbal -->
+                    <div class="drum-pad" data-drum="tom-high" data-key="Z">
+                        <div class="pad-label">Tom High</div>
+                        <div class="pad-key">Z</div>
+                    </div>
+                    <div class="drum-pad" data-drum="tom-mid" data-key="X">
+                        <div class="pad-label">Tom Mid</div>
+                        <div class="pad-key">X</div>
+                    </div>
+                    <div class="drum-pad" data-drum="tom-low" data-key="C">
+                        <div class="pad-label">Tom Low</div>
+                        <div class="pad-key">C</div>
+                    </div>
+                    <div class="drum-pad" data-drum="cymbal-crash" data-key="V">
+                        <div class="pad-label">Crash</div>
+                        <div class="pad-key">V</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keyboard Help -->
+            <div class="keyboard-help">
+                <p>💡 <strong>Tip:</strong> Use keyboard keys or click pads to play. Press keys Q-R (row 1), A-F (row 2), Z-V (row 3), or click the pads directly.</p>
+            </div>
+
+            <!-- Recording Info -->
+            <div class="recording-info">
+                <div class="info-box">
+                    <h3>Recording</h3>
+                    <p id="recordingLength">No recording yet</p>
+                </div>
+                <div class="info-box">
+                    <h3>Beats Recorded</h3>
+                    <p id="beatsCount">0</p>
+                </div>
+                <div class="info-box">
+                    <h3>Duration</h3>
+                    <p id="durationDisplay">0s</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="drum-kit.js"></script>
+</body>
+</html>
